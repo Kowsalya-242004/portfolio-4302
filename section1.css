@@ -1,0 +1,118 @@
+.section1 {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 50px 2rem;
+    min-height: 80vh;
+    gap: 2rem;
+    flex-wrap: wrap;
+    background: transparent;
+
+}
+.section1 {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;  /* ⬅ moves content to left */
+    padding: 30px 4rem;           /* ⬅ add some left padding */
+    gap: 2rem;
+    flex-wrap: wrap; 
+}
+.section1 {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 20px 4rem; /* Reduced top/bottom padding */
+    min-height: 60vh;   /* Reduced minimum height */
+    gap: 2rem;
+    flex-wrap: wrap;
+    margin-bottom: 20px; 
+}
+
+.sec1 {
+    flex: 1;
+    max-width: 300px;
+    text-align: center;
+}
+
+.sec1 img {
+    width: 250px;
+    height: 250px;
+    border-radius: 50%;
+    border: 3px solid black;
+    object-fit: cover;
+}
+
+.sec2 {
+    flex: 2;
+    max-width: 600px;
+}
+
+.sec2 h1 {
+    font-size: 3rem;
+    margin: 0.5rem 0;
+}
+
+.sec2 p {
+    font-weight:500;
+    line-height: 1.6;
+    margin: 1rem 0;
+}
+
+.btn {
+    margin-top: 1.5rem;
+}
+
+.btn button {
+    padding: 12px 25px;
+    margin-right: 10px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: background-color 0.3s, transform 0.2s; /* Add transform for hover */
+}
+
+.btn button:first-of-type {
+    background-color: darkred;
+    color: white;
+}
+
+.btn button:last-of-type {
+    background-color: #555;
+    color: white;
+}
+
+.btn button:hover {
+    opacity: 0.9; /* Slightly less opaque on hover */
+    transform: translateY(-2px); /* Lift button on hover */
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2); /* Add shadow on hover */
+}
+
+.social {
+    margin-top: 2rem;
+}
+
+.social a {
+    color: #333;
+    font-size: 1.8rem;
+    margin-right: 20px;
+    text-decoration: none;
+    transition: color 0.3s, transform 0.2s; /* Add transform for hover */
+}
+
+.social a:hover {
+    color: royalblue;
+    transform: translateY(-3px); /* Lift icon on hover */
+}
+
+/* Responsive adjustments for the section */
+@media (max-width: 768px) {
+    .section1 {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .sec2 h1 {
+        font-size: 2.5rem;
+    }
+}

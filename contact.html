@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Me | Kowsalya</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  
+  <style>
+    /* General Body and Font Styles */
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+    html, body { /* Ensure html also takes full height */
+        height: 100%;
+        margin: 0;
+        padding: 0;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: url("https://img.freepik.com/premium-photo/business-contact-icons-magenta-phone-email-address-d-rendering_337384-579.jpg?semt=ais_hybrid&w=740") no-repeat center center;
+      background-size: cover; /* Ensure image covers */
+      background-attachment: scroll; /* Changed to scroll for better mobile compatibility */
+      background-color: #1a1a1a; /* Dark fallback color */
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      color: #333; /* Default text color */
+    }
+
+    /* Header Bar Styles */
+    .header-bar {
+      background-color: rgba(0, 0, 0, 0.8);
+      color: white;
+      text-align: center;
+      padding: 2rem 1rem;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    }
+
+    .header-bar h1 {
+      margin: 0;
+      font-size: 2.8rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+
+    .header-bar p {
+      margin: 0.5rem 0 0;
+      color: #e0e0e0;
+      font-size: 1.1rem;
+      font-weight: 300;
+    }
+
+    /* Contact Container Styles (Glass Effect) */
+    .contact-container {
+      max-width: 700px;
+      margin: 40px auto;
+      padding: 30px;
+      background: rgba(255, 255, 255, 0.15);
+      border-radius: 15px;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+      backdrop-filter: blur(15px);
+      -webkit-backdrop-filter: blur(15px);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    /* Contact List Styles */
+    .contact-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+
+    .contact-list li {
+        display: flex; /* Ensure flex for icon-text alignment */
+        align-items: center; /* Vertically align icon and text */
+        font-size: 1.2rem;
+        margin-bottom: 25px;
+        color: #444;
+    }
+
+    .contact-list li:last-child {
+        margin-bottom: 0;
+    }
+
+    .contact-list i {
+        font-size: 1.8rem;
+        color: darkred;
+        width: 45px; /* Fixed width for consistent alignment */
+        min-width: 45px; /* Ensure it doesn't shrink */
+        text-align: center;
+        margin-right: 20px;
+        transition: transform 0.2s ease;
+    }
+    
+    .contact-list li:hover i {
+        transform: scale(1.1);
+    }
+
+    .contact-list a, .contact-list span { /* Apply styles to both links and spans */
+        color: #333;
+        text-decoration: none;
+        transition: color 0.2s ease, text-decoration 0.2s ease;
+        font-weight: 500;
+        word-break: break-word; /* Prevent long words from overflowing */
+    }
+    
+    .contact-list a:hover {
+        color: darkred;
+        text-decoration: underline;
+    }
+    .footer {
+        text-align: center;
+        padding: 1.5rem;
+        color: black;
+        font-size: 0.9rem;
+    }
+
+    /* Responsive Adjustments */
+    @media (max-width: 768px) {
+      .header-bar h1 {
+        font-size: 2.2rem;
+      }
+      .header-bar p {
+        font-size: 1rem;
+      }
+      .contact-container {
+        margin: 30px auto;
+        padding: 25px;
+      }
+      .contact-list li {
+        font-size: 1.1rem;
+        margin-bottom: 20px;
+      }
+      .contact-list i {
+        font-size: 1.6rem;
+        width: 40px;
+        min-width: 40px; /* Adjust min-width */
+        margin-right: 15px;
+      }
+    }
+
+    /* Adjusted for small mobile screens - keep icons and text inline */
+    @media (max-width: 480px) {
+      .header-bar h1 {
+        font-size: 1.8rem;
+      }
+      .header-bar p {
+        font-size: 0.9rem;
+      }
+      .contact-container {
+        margin: 20px 15px; /* Add horizontal margin instead of auto for full width feel */
+        padding: 20px;
+        max-width: calc(100% - 30px); /* Adjust max-width to account for margin */
+        width: auto; /* Allow width to be determined by margins/padding */
+      }
+      .contact-list li {
+        font-size: 1rem;
+        margin-bottom: 15px;
+        /* Keep flex-direction: row (default) to keep them inline */
+        flex-wrap: nowrap; /* Prevent wrapping onto new lines */
+      }
+      .contact-list i {
+        font-size: 1.4rem;
+        width: 35px; /* Slightly smaller fixed width */
+        min-width: 35px;
+        margin-right: 10px; /* Reduced margin */
+      }
+      .contact-list a, .contact-list span {
+        flex-grow: 1; /* Allow text to take remaining space */
+        min-width: 0; /* Allow text to shrink */
+      }
+    }
+
+    /* Even smaller screens if needed (e.g., iPhone SE) */
+    @media (max-width: 375px) {
+        .contact-list li {
+            font-size: 0.9rem;
+            margin-bottom: 12px;
+        }
+        .contact-list i {
+            font-size: 1.3rem;
+            width: 30px;
+            min-width: 30px;
+            margin-right: 8px;
+        }
+    }
+
+  </style>
+</head>
+<body>
+
+  <header class="header-bar">
+    <h1>Get In Touch</h1>
+    <p>I'd be glad to hear from you! Here's how you can reach me.</p>
+  </header>
+
+  <main class="contact-container">
+    <ul class="contact-list">
+    <li>
+      <i class="fas fa-envelope"></i>
+      <a href="https://mail.google.com/mail/?view=cm&fs=1&to=kowsalyareddy2004@gmail.com" target="_blank">
+      kowsalyareddy2004@gmail.com
+      </a>
+    </li>
+    <li>
+        <i class="fas fa-phone"></i>
+        <a href="tel:+918121056974">+91 81210 56974</a>
+      </li>
+      
+      <li>
+        <i class="fab fa-linkedin"></i>
+        <a href="https://www.linkedin.com/in/kowsalya-dakshanadi-520811247/" target="_blank">linkedin.com/in/kowsalya-dakshanadi</a>
+      </li>
+      
+      <li>
+        <i class="fab fa-whatsapp"></i>
+        <a href="https://wa.me/918121056974" target="_blank">Chat on WhatsApp</a>
+      </li>
+      
+      <li>
+        <i class="fas fa-map-marker-alt"></i>
+        <span>Sullurpeta, Andhra Pradesh, India</span>
+      </li>
+
+    </ul>
+  </main>
+
+  <footer class="footer">
+    <p>© 2025 Kowsalya Dakshanadi. All rights reserved.</p>
+  </footer>
+
+</body>
+</html>

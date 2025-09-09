@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Projects | Kowsalya</title>
+  <style>
+    body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRD5gmJoBRpMrXT25zRvk7GvKiW6r4tXR3y1A&s') no-repeat center center fixed;
+  background-size: cover;
+  color: #f0f0f0;
+}
+
+.header-bar {
+  background-color: black;
+  color: white;
+  text-align: center;
+  padding: 2rem 1rem;
+  margin-bottom: 30px;
+}
+
+.header-bar h1 {
+  margin: 0;
+  font-size: 2rem;
+}
+
+.container {
+  max-width: 1100px;
+  margin: 30px auto;
+  padding: 0 20px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr); /* Two columns by default */
+  gap: 20px;
+}
+
+.project-block {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  border-left: 5px solid darkred;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px black;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.project-block:hover {
+  transform: scale(1.02);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.6);
+}
+
+.project-image {
+  flex: 2;
+  max-width: 50px; /* Adjusted from 50px to 30px */
+}
+
+.project-image img {
+  width: 100%;
+  border-radius: 8px;
+}
+
+.project-content {
+  flex: 3;
+}
+
+.role {
+  font-weight: bold;
+  margin-top: 5px;
+  color: crimson;
+}
+
+.duration {
+  color: chocolate;
+  font-size: 0.9rem;
+  margin-bottom: 15px;
+}
+
+.project-content li {
+  font-weight: 400;
+  color: white;
+}
+
+/* Adjust layout for the last item to be full-width if there are 3 items */
+.container > .project-block:nth-child(3):last-child {
+  grid-column: span 2; /* Make the third item span two columns */
+  max-width: 700px; /* Optional: adjust max-width for the centered item */
+  margin: 0 auto; /* Center the last item */
+}
+
+
+@media (max-width: 768px) { /* Changed breakpoint to make it single column sooner */
+  .container {
+    grid-template-columns: 1fr; /* Single column on smaller screens */
+  }
+  .container > .project-block:nth-child(3):last-child {
+    grid-column: span 1; /* Reset span for single column layout */
+    max-width: 100%; /* Reset max-width */
+    margin: 0; /* Reset margin */
+  }
+  .project-block {
+    flex-direction: column;
+    text-align: center;
+  }
+  .project-image {
+    max-width: 80px; /* Adjusted for mobile view if you want slightly larger on small screens */
+  }
+}
+
+  </style>
+</head>
+<body>
+  <div class="header-bar">
+    <h1>My Projects</h1>
+  </div>
+
+  <div class="container">
+    <div class="project-block">
+      <div class="project-image">
+        <img src="https://cdn-icons-png.flaticon.com/512/2721/2721292.png" alt="ML Project">
+      </div>
+      <div class="project-content">
+        <h3>Machine Learning Project</h3>
+        <div class="role">Predict the future price of Bitcoin</div>
+        <div class="duration">July 2024 – December 2024</div>
+        <ul>
+          <li>Gained practical knowledge on working with real-world datasets.</li>
+          <li>Developed models for future prediction with a focus on maximizing accuracy.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="project-block">
+      <div class="project-image">
+        <img src="https://cdn-icons-png.flaticon.com/512/1055/1055687.png" alt="Web Dev Project">
+      </div>
+      <div class="project-content">
+        <h3>Web Development Project</h3>
+        <div class="role">Designed a Type of Shopping Website</div>
+        <div class="duration">January 2025 – February 2025</div>
+        <ul>
+          <li>Built responsive web pages using HTML, CSS, and Bootstrap.</li>
+          <li>Improved website performance by optimizing image loading and CSS.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="project-block">
+      <div class="project-image">
+        <img src="https://cdn-icons-png.flaticon.com/512/919/919827.png" alt="Full Stack Project">
+      </div>
+      <div class="project-content">
+        <h3>Full Stack Web Development Project</h3>
+        <div class="role">Alumni Management System</div>
+        <div class="duration">June 2025 – July 2025</div>
+        <ul>
+          <li>Built the whole front end and backend website to help students interact with alumni.</li>
+          <li>Also used JWT token to increase the security of website.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

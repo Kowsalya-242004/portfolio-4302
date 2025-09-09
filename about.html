@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Me | Kowsalya</title>
+  <style>
+    /* General Body and Font Styles */
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      margin: 0;
+      color: #333;
+      background: url('https://e0.pxfuel.com/wallpapers/155/344/desktop-wallpaper-portfolio.jpg') no-repeat center center fixed;
+      background-size: cover;
+      min-height: 100vh; /* Ensure full viewport height */
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Header Bar Styles */
+    .header-bar {
+      background-color: black; /* Slightly transparent black */
+      color: white;
+      text-align: center;
+      padding: 1.5rem 1rem;
+      margin-bottom: 30px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    }
+
+    .header-bar h1 {
+      margin: 0;
+      font-size: 2.5rem;
+      font-weight: 700;
+    }
+
+    /* About Container Styles */
+    .about-container {
+      width: 90%;
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 20px 0; /* Add vertical padding */
+      flex-grow: 1; /* Allow container to grow and push footer down */
+    }
+
+    /* Toggle Button Styles */
+    .toggle-button {
+      display: block;
+      width: 100%;
+      margin: 15px 0;
+      padding: 18px 25px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: white;
+      background: rgba(0, 0, 0, 0.5); /* More transparent for glass effect */
+      border: none; /* Remove default border */
+      border-radius: 12px;
+      cursor: pointer;
+      text-align: left;
+      backdrop-filter: blur(10px); /* Stronger blur for frosted glass */
+      -webkit-backdrop-filter: blur(10px);
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3); /* Subtle shadow */
+      transition: all 0.3s ease; /* Smooth transitions */
+    }
+
+    .toggle-button:hover {
+      background: rgba(0, 0, 0, 0.7);
+      transform: translateY(-3px); /* Lift effect on hover */
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+    }
+
+    /* Hidden Content Styles */
+    .hidden-content {
+      display: none;
+      padding: 25px;
+      margin-bottom: 15px;
+      background: rgba(255, 255, 255, 0.15); /* Lighter transparency */
+      border-left: 5px solid darkred;
+      border-radius: 12px;
+      line-height: 1.7;
+      color: #1a1a1a; /* Darker text for readability */
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+      transition: all 0.4s ease-in-out; /* Smooth transition for display */
+    }
+
+    .hidden-content h4 {
+      margin: 0;
+      font-weight: 500;
+      color: #222; /* Slightly darker heading */
+    }
+
+    .hidden-content b {
+      color: darkred; /* Highlight bold text */
+      font-weight: 600;
+    }
+
+    /* Responsive Adjustments */
+    @media (max-width: 768px) {
+      .header-bar h1 {
+        font-size: 2rem;
+      }
+
+      .toggle-button {
+        font-size: 1rem;
+        padding: 15px 20px;
+        margin: 10px 0;
+      }
+
+      .hidden-content {
+        padding: 20px;
+        line-height: 1.5;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .header-bar h1 {
+        font-size: 1.8rem;
+      }
+
+      .toggle-button {
+        font-size: 0.9rem;
+        padding: 12px 15px;
+      }
+
+      .hidden-content {
+        font-size: 0.9rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="header-bar">
+    <h1>About Me</h1>
+  </div>
+
+  <div class="about-container">
+    <button class="toggle-button" onclick="toggleContent('content1')">Education</button>
+    <div id="content1" class="hidden-content">
+      <h4>
+        <b>B.Tech in Computer Science and AI (2023-2024)</b><br>
+        Sri Vasavi Engineering College - 8.98 CGPA<br><br>
+        <b>Diploma in Civil Engineering (2020-2023)</b><br>
+        Sree Vidyanikethan Engineering College - 91.86%<br><br>
+        <b>Secondary Education (2020)</b><br>
+        Sai Vidyanikethan EM High School - 589/600
+      </h4>
+    </div>
+
+    <button class="toggle-button" onclick="toggleContent('content2')">Personal Details</button>
+    <div id="content2" class="hidden-content">
+      <h4>
+        <b>Father Name:</b> Dakshanadi Muni Reddy<br>
+        <b>Location:</b> Sullurpeta, Nellore<br>
+        <b>Date of Birth:</b> 2004-09-24<br>
+        <b>Languages Known:</b> Telugu, English, Tamil
+      </h4>
+    </div>
+
+    <button class="toggle-button" onclick="toggleContent('content3')">Internships</button>
+    <div id="content3" class="hidden-content">
+      <h4>
+        1. Google Web Developer Virtual Internship<br>
+        2. Google AI/ML Virtual Internship
+      </h4>
+    </div>
+
+    <button class="toggle-button" onclick="toggleContent('content4')">Certifications & Skills</button>
+    <div id="content4" class="hidden-content">
+      <h4>
+        <b>NPTEL:</b> Internet of Things<br>
+        <b>Virtual Internships:</b> Google Web Development | Google AI-ML<br>
+        <b>Workshops:</b> AWS with Python | Django | Power BI | React JS<br>
+        <b>Participation:</b> AWS 24-Hour Hackathon | Cyber Security | AI<br>
+        <b>Geeks for Geeks:</b> Mastering Generative AI and Chatgpt | React Js <br>
+        <b>Global Certifications:</b>
+        <ul>
+            <li>AZ-900: Azure AI Fundamentals (Microsoft)</li>
+            <li>Associate Developer Java (MongoDB)</li>
+            <li>Cloud Infrastructure GenAI (Oracle)</li>
+            <li>Fabric Analytics Engineer (Microsoft)</li>
+            <li>DP-100: Azure Data Scientist (Microsoft)</li>
+        </ul>
+      </h4>
+    </div>
+  </div>
+
+  <script>
+    function toggleContent(id) {
+      const allContent = document.querySelectorAll('.hidden-content');
+      const targetContent = document.getElementById(id);
+
+      allContent.forEach(content => {
+        if (content.id !== id) {
+          content.style.display = "none";
+        }
+      });
+
+      // Toggle the target content's display
+      if (targetContent.style.display === "block") {
+        targetContent.style.display = "none";
+      } else {
+        targetContent.style.display = "block";
+      }
+    }
+  </script>
+
+</body>
+</html>

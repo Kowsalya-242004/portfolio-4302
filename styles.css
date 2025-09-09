@@ -1,0 +1,185 @@
+/* General Body and Font Styles */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+
+
+body {
+    margin: 0;
+    padding: 0;
+    color: #333;
+    font-family: "Poppins", sans-serif;
+    font-weight: 100;
+    font-style: normal;
+
+    /* --- Background Image Starts Here --- */
+    background: url('https://plus.unsplash.com/premium_photo-1661775756810-82dbd209fc95?fm=jpg&q=60&w=3000&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Nnx8cG9ydGZvbGlvJTIwYmFja2dyb3VuZHxlbnwwfHwwfHx8MA%3D%3D') no-repeat center center fixed;
+    background-size: cover; /* Ensures the image covers the entire viewport */
+    background-color: #0a0a0a; /* A dark fallback color */
+    /* --- Background Image Ends Here --- */
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color:black;
+    color: white;
+    padding: 1rem 2rem;
+    position: relative;
+    z-index: 10;
+    /* Removed fixed height and line-height for a more flexible navbar */
+    /* height: 70px; */
+    /* line-height: 80px; */
+}
+
+.nav-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+.menu-bar {
+    list-style: none;
+    display: flex;
+    margin: 0;
+    padding: 0;
+}
+
+.menu-bar li {
+    margin-left: 20px;
+}
+
+.menu-bar a {
+    color: white;
+    text-decoration: none;
+    padding: 5px 10px;
+    border-radius: 5px;
+    transition: background-color 0.3s;
+}
+
+.menu-bar a:hover {
+    background-color: #555;
+}
+
+.hamburger {
+    display: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+}
+
+
+/* --- Responsive Styles for Mobile --- */
+@media (max-width: 768px) {
+    .navbar {
+        flex-direction: column;
+        align-items: flex-start;
+        height: auto;
+    }
+
+    .nav-container {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .menu-bar {
+        display: none;
+        flex-direction: column;
+        width: 100%;
+        text-align: center;
+        margin-top: 1rem;
+        background-color: black;
+        position: static;
+        top: auto;
+        left: auto;
+        padding: 1rem 0;
+        box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    }
+
+    .menu-bar.show {
+        display: flex;
+    }
+
+    .menu-bar li {
+        margin: 5px 0;
+        width: 100%;
+    }
+
+    .hamburger {
+        display: block;
+    }
+
+    /* Adjustments specific to mobile layout */
+    .section1 {
+        flex-direction: column;
+        text-align: center;
+        padding: 20px 1rem; 
+        min-height: auto;
+        justify-content: flex-start;
+        margin-bottom: 20px; 
+    }
+
+    .sec1 {
+        max-width: 100%;
+        margin-top: 0.5rem; 
+    }
+
+    .sec1 img {
+        width: 180px;
+        height: 180px;
+        margin-top: 10px; 
+    }
+
+    .sec2 {
+        max-width: 100%;
+        padding: 0 1rem;
+        margin-top: 10px; 
+    }
+
+    .sec2 h1 {
+        font-size: 2rem;
+        margin-top: 1rem;
+    }
+
+    .sec2 p {
+        font-size: 0.9rem;
+    }
+
+    .btn {
+        margin-top: 1rem;
+    }
+
+    .social {
+        margin-top: 1.5rem;
+    }
+
+    /* 🚨 Fix for huge gap when hamburger is open */
+    body.menu-open .section1 {
+        margin-top: 8px !important; /* small clean gap only */
+    }
+}
+
+/* --- Extra fine-tuning only for phones (≤480px) --- */
+@media (max-width: 480px) {
+    .section1 {
+        padding: 10px 1rem;  /* smaller padding */
+        margin-bottom: 10px;
+    }
+
+    .sec1 img {
+        margin-top: 5px;
+    }
+
+    .sec2 {
+        margin-top: 6px; /* reduced gap between image & text */
+    }
+
+    body.menu-open .section1 {
+        margin-top: 6px !important; /* even tighter gap for small screens */
+    }
+}
